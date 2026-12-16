@@ -1,0 +1,99 @@
+{
+  "name": "quo-linux",
+  "productName": "Quo for Linux",
+  "version": "1.0.8",
+  "description": "Unofficial Linux desktop app for Quo (formerly OpenPhone): tel: links, tray, and mic/speaker switching. Not affiliated with Quo.",
+  "main": "src/main.js",
+  "author": {
+    "name": "Hunter",
+    "email": "338312321+YungSchmuel@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/YungSchmuel/quo-linux",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux --publish never",
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/util.js && node test/util.test.js",
+    "test:e2e": "electron test/e2e.js && electron test/handler.e2e.js"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.quo.linux.unofficial",
+    "publish": null,
+    "productName": "Quo for Linux",
+    "executableName": "quo-linux",
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json",
+      "LICENSE"
+    ],
+    "protocols": [
+      {
+        "name": "Phone call",
+        "schemes": [
+          "tel",
+          "callto"
+        ]
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm",
+        "pacman",
+        "tar.gz"
+      ],
+      "category": "Network;Telephony",
+      "icon": "build/icon.png",
+      "desktop": {
+        "entry": {
+          "Name": "Quo",
+          "GenericName": "Business Phone",
+          "Comment": "Quo calls and texts (unofficial Linux app)",
+          "StartupWMClass": "quo-linux",
+          "Keywords": "phone;call;sms;openphone;quo;"
+        }
+      },
+      "maintainer": "Hunter <338312321+YungSchmuel@users.noreply.github.com>",
+      "vendor": "Hunter",
+      "synopsis": "Unofficial Quo desktop app for Linux"
+    },
+    "artifactName": "quo-linux-${version}-${arch}.${ext}",
+    "rpm": {
+      "depends": [
+        "gtk3",
+        "libnotify",
+        "nss",
+        "libXScrnSaver",
+        "libXtst",
+        "xdg-utils",
+        "at-spi2-core",
+        "libuuid"
+      ]
+    },
+    "pacman": {
+      "depends": [
+        "gtk3",
+        "libnotify",
+        "nss",
+        "libxss",
+        "libxtst",
+        "xdg-utils",
+        "at-spi2-core",
+        "util-linux-libs"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YungSchmuel/quo-linux.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YungSchmuel/quo-linux/issues"
+  }
+}

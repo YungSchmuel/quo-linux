@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.YungSchmuel.QuoLinux</id>
+  <name>Quo for Linux</name>
+  <summary>Unofficial desktop app for the Quo business phone service</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="io.github.YungSchmuel">
+    <name>Hunter</name>
+  </developer>
+  <description>
+    <p>An unofficial Linux desktop app for Quo (formerly OpenPhone). It is not affiliated with or endorsed by Quo.</p>
+    <ul>
+      <li>Opens tel: and callto: links in Quo's dialer with the number filled in</li>
+      <li>Choose the microphone and speaker for calls, even mid-call</li>
+      <li>Runs in the tray so incoming calls keep ringing</li>
+      <li>Pin which line phone links call from</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">quo-linux.desktop</launchable>
+  <url type="homepage">https://github.com/YungSchmuel/quo-linux</url>
+  <url type="bugtracker">https://github.com/YungSchmuel/quo-linux/issues</url>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <mediatype>x-scheme-handler/tel</mediatype>
+    <mediatype>x-scheme-handler/callto</mediatype>
+  </provides>
+  <releases>
+    <release version="1.0.8" date="2026-12-16"/>
+  </releases>
+</component>

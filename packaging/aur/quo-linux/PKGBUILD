@@ -1,0 +1,28 @@
+# Maintainer: Hunter <338312321+YungSchmuel@users.noreply.github.com>
+pkgname=quo-linux
+pkgver=1.0.8
+pkgrel=1
+pkgdesc="Unofficial desktop app for Quo (formerly OpenPhone) with tel: links and audio device switching"
+arch=('any')
+url="https://github.com/YungSchmuel/quo-linux"
+license=('MIT')
+depends=('electron' 'xdg-utils')
+optdepends=('libappindicator-gtk3: tray icon on some desktops'
+            'pipewire-pulse: per-device audio selection')
+install=quo-linux.install
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+# Run `updpkgsums` after tagging a release to fill this in.
+sha256sums=('SKIP')
+
+package() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  install -d "${pkgdir}/usr/lib/${pkgname}"
+  cp -r src package.json "${pkgdir}/usr/lib/${pkgname}/"
+  install -Dm644 build/icon.png "${pkgdir}/usr/lib/${pkgname}/build/icon.png"
+  install -Dm644 build/icon.png "${pkgdir}/usr/share/icons/hicolor/512x512/apps/${pkgname}.png"
+  install -Dm755 packaging/linux/quo-linux.sh "${pkgdir}/usr/bin/${pkgname}"
+  install -Dm644 packaging/linux/quo-linux.desktop "${pkgdir}/usr/share/applications/${pkgname}.desktop"
+  install -Dm644 packaging/linux/io.github.*.metainfo.xml -t "${pkgdir}/usr/share/metainfo/"
+  install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

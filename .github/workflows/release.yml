@@ -1,0 +1,40 @@
+name: Release
+# Push a tag like v1.0.9 to build every Linux package and attach them to a GitHub Release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Check the tag matches package.json
+        run: |
+          v="$(node -p "require('./package.json').version")"
+          [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} != package.json v$v"; exit 1; }
+      - name: Install packaging tools (rpmbuild for .rpm, bsdtar for .pacman)
+        run: sudo apt-get update && sudo apt-get install -y rpm libarchive-tools
+      - name: Build AppImage, deb, rpm, pacman and tar.gz
+        run: npx electron-builder --linux --publish never
+      - name: Checksums
+        run: cd dist && sha256sum *.AppImage *.deb *.rpm *.pacman *.tar.gz > SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.AppImage
+            dist/*.deb
+            dist/*.rpm
+            dist/*.pacman
+            dist/*.tar.gz
+            dist/SHA256SUMS.txt
+          generate_release_notes: true

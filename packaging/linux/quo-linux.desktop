@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Quo
+GenericName=Business Phone
+Comment=Quo calls and texts (unofficial Linux app)
+Exec=quo-linux %U
+Icon=quo-linux
+Terminal=false
+Type=Application
+Categories=Network;Telephony;
+Keywords=phone;call;sms;openphone;quo;
+StartupWMClass=quo-linux
+MimeType=x-scheme-handler/tel;x-scheme-handler/callto;

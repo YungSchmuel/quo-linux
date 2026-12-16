@@ -1,0 +1,5 @@
+post_install() {
+  echo ">> Launch Quo once and it will set itself as the handler for tel: links."
+  echo ">> Or run: xdg-mime default quo-linux.desktop x-scheme-handler/tel"
+}
+post_upgrade() { :; }

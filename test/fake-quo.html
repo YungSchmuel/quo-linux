@@ -1,0 +1,18 @@
+<!doctype html><html><body>
+<div id="app"></div>
+<script>
+// Mimics Quo: lots of buttons, Alt+C opens a dialer popup with an input.
+const app = document.getElementById('app');
+for (let i = 0; i < 8; i++) { const b = document.createElement('button'); b.textContent = 'b' + i; app.appendChild(b); }
+const search = document.createElement('input'); search.placeholder = 'Search'; app.appendChild(search);
+window.calls = [];
+document.addEventListener('keydown', (e) => {
+  if (e.altKey && e.code === 'KeyC' && !document.querySelector('[role=dialog]')) {
+    const d = document.createElement('div'); d.setAttribute('role', 'dialog');
+    const inp = document.createElement('input'); inp.placeholder = 'Enter a name or number';
+    inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') window.calls.push(inp.value); });
+    d.appendChild(inp); document.body.appendChild(d);
+    setTimeout(() => inp.focus(), 50);
+  }
+});
+</script></body></html>
