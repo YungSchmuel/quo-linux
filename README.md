@@ -10,11 +10,29 @@ Quo doesn't make an official Linux app. This is a wrapper around their web app, 
 
 Download from the [latest release](https://github.com/YungSchmuel/quo-linux/releases/latest).
 
-**Arch / CachyOS / EndeavourOS / Manjaro:** install from the AUR. It uses Arch's system `electron`, so the package is tiny and follows your system's Electron updates.
+**Arch / CachyOS / EndeavourOS / Manjaro**
+
+**Why isn't this on the AUR yet?** The AUR has temporarily paused all new account registrations while it deals with a wave of automated sign-ups, so the package can't be published until registration reopens. The packaging is ready and will go up as `quo-linux` as soon as it does. Until then, use either option below. Both install the same app.
+
+*Option 1: build the native package (recommended).* It uses Arch's system `electron`, so it's tiny and follows your system's Electron updates.
 
 ```sh
-yay -S quo-linux        # or: paru -S quo-linux
+sudo pacman -S --needed git base-devel pacman-contrib
+git clone https://github.com/YungSchmuel/quo-linux.git
+cd quo-linux/packaging/aur/quo-linux
+updpkgsums        # fetches the release tarball and fills in its checksum
+makepkg -si       # builds and installs; pulls in electron automatically
 ```
+
+To update later, `git pull` in the repo, then run `updpkgsums && makepkg -si` again in the same folder.
+
+*Option 2: the prebuilt package from the release.* It bundles its own Electron, so it's larger (about 90 MB).
+
+```sh
+sudo pacman -U ./quo-linux-<version>-x64.pacman
+```
+
+To uninstall either one: `sudo pacman -R quo-linux`
 
 **Debian / Ubuntu / Mint / Pop!_OS**
 
@@ -70,7 +88,7 @@ The app opens Quo's dialer the same way you would (Alt+C). If Quo changes its la
 
 ## Download
 
-Every release on the [Releases page](https://github.com/YungSchmuel/quo-linux/releases) has an AppImage, .deb, .rpm, Arch .pacman package and a tar.gz. Arch users can also install `quo-linux` from the AUR.
+Every release on the [Releases page](https://github.com/YungSchmuel/quo-linux/releases) has an AppImage, .deb, .rpm, Arch .pacman package and a tar.gz.
 
 ## How this was made
 
